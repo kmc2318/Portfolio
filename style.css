@@ -1,0 +1,274 @@
+/* ==========================================================================
+   Base Styles
+   ========================================================================== */
+:root {
+    --text-color: #333333;
+    --accent-color: #fff9e6; /* ボタンの薄い黄色 */
+    --placeholder-color: #eeeeee;
+    --header-height: 80px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    line-height: 1.8;
+    color: var(--text-color);
+    background-color: #fff;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+/* ==========================================================================
+   Header (Fixed & Glassmorphism)
+   ========================================================================== */
+.header {
+    height: var(--header-height);
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    background-color: rgba(255, 255, 255, 0.85); /* 白透明 */
+    backdrop-filter: blur(8px); /* 背後をぼかす */
+    display: flex;
+    align-items: center;
+}
+
+.header__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 0 40px;
+}
+
+.header__logo {
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+}
+
+.header__nav-list {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+}
+
+.header__nav-list a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    font-size: 1rem;
+}
+
+/* ==========================================================================
+   Hero Section
+   ========================================================================== */
+.hero {
+    width: 100%;
+    height: 100vh;
+    padding: calc(var(--header-height) + 10px) 20px 20px 20px; /* 周囲に白余白を作る */
+}
+
+.hero__image-placeholder {
+    width: 100%;
+    height: 100%;
+    background-color: #d1d5db; /* Figmaのグレー */
+    border-radius: 4px;
+    position: relative;
+    display: flex;
+    align-items: flex-end; /* 文字を下寄せ */
+    padding: 60px;
+}
+
+.hero__content {
+    color: #fff;
+}
+
+.hero__title {
+    font-size: 3.2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: 0.02em;
+}
+
+.hero__subtitle {
+    font-size: 1.1rem;
+    opacity: 0.95;
+}
+
+/* ==========================================================================
+   General Sections
+   ========================================================================== */
+.section {
+    padding: 120px 0;
+}
+
+.section__title {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 80px;
+    position: relative;
+}
+
+.section__title::after {
+    content: "";
+    display: block;
+    width: 30px;
+    height: 1.5px;
+    background: #ccc;
+    margin: 15px auto 0;
+}
+
+/* ==========================================================================
+   Project Cards (Sticky Content)
+   ========================================================================== */
+.project-card {
+    display: flex;
+    gap: 60px;
+    margin-bottom: 150px;
+    align-items: flex-start;
+}
+
+.project-card__visual {
+    flex: 1.2;
+}
+
+.project-card__content {
+    flex: 1;
+    position: sticky; /* スクロール追従 */
+    top: calc(var(--header-height) + 60px);
+}
+
+.placeholder-img {
+    background-color: var(--placeholder-color);
+    border-radius: 4px;
+    width: 100%;
+}
+
+.placeholder-img--project {
+    aspect-ratio: 1 / 1; /* 正方形に近い比率 */
+}
+
+.project-card__tag {
+    color: #888;
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.project-card__title {
+    font-size: 2rem;
+    margin-bottom: 30px;
+}
+
+.project-card__desc {
+    font-size: 1rem;
+    margin-bottom: 25px;
+    color: #444;
+}
+
+.project-card__role {
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 40px;
+}
+
+/* ==========================================================================
+   Components
+   ========================================================================== */
+.btn {
+    display: inline-block;
+    padding: 14px 35px;
+    background-color: var(--accent-color);
+    color: #333;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: background 0.3s;
+}
+
+.btn:hover {
+    background-color: #f7ebc1;
+}
+
+/* ==========================================================================
+   About / Contact / Footer
+   ========================================================================== */
+.about-flex {
+    display: flex;
+    gap: 60px;
+    align-items: center;
+}
+
+.about-flex__image, .about-flex__content {
+    flex: 1;
+}
+
+.placeholder-img--about {
+    aspect-ratio: 3 / 4;
+}
+
+.about-flex__lead {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+}
+
+.section--contact {
+    text-align: center;
+    background-color: #fcfcfc;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.placeholder-icon {
+    width: 60px; height: 60px;
+    background: #eee;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem;
+}
+
+.footer {
+    padding: 50px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #aaa;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 1023px) {
+    .project-card { gap: 40px; }
+    .hero__title { font-size: 2.5rem; }
+}
+
+@media (max-width: 767px) {
+    .header__nav { display: none; }
+    .hero { padding: calc(var(--header-height) + 5px) 10px 10px 10px; }
+    .hero__title { font-size: 1.8rem; }
+    .hero__image-placeholder { padding: 30px; }
+    .project-card { flex-direction: column; margin-bottom: 80px; }
+    .project-card__content { position: static; }
+    .about-flex { flex-direction: column; }
+}
